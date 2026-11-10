@@ -16,3 +16,17 @@ export interface Product {
   date: string;
   image: string;
 }
+
+export type StockFilter = "available" | "unavailable";
+export type SortOrder = "name" | "newest";
+
+export interface ProductCriteria {
+  type?: ProductType;
+  stock?: StockFilter;
+  sort?: SortOrder;
+}
+
+export interface ProductRepository {
+  getProducts(criteria: ProductCriteria): Promise<Product[]>;
+  getProductById(id: number): Promise<Product | null>;
+}
