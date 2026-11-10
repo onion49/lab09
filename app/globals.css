@@ -86,3 +86,51 @@ button:focus-visible {
   font-size: 0.9rem;
   text-align: center;
 }
+
+.breadcrumb {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.sort-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+
+.sort-nav a[aria-current="true"] {
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.product-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.product-card h2 {
+  font-size: 1.05rem;
+  margin: 0.5rem 0;
+}
+
+.product-card p {
+  margin: 0.25rem 0;
+}
+
+.product-card img {
+  max-width: 100%;
+  height: auto;
+}
