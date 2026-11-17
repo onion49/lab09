@@ -10,13 +10,13 @@ import { getProductById, getProducts } from "@/lib/products/repository";
 
 type Props = { params: Promise<{ id: string }> };
 
-// Rozszerzenie: prerenderujemy 10 najnowszych produktów.
+
 export async function generateStaticParams() {
   const products = await getProducts({ sort: "newest" });
   return products.slice(0, 10).map((p) => ({ id: String(p.id) }));
 }
 
-// true = pozostałe ID renderują się na żądanie (false dałoby 404 dla istniejących produktów)
+
 export const dynamicParams = true;
 
 const loadProduct = cache((rawId: string) =>

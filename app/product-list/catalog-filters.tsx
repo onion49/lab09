@@ -23,7 +23,7 @@ const SORT_TEXT: Record<CatalogParams["sort"], string> = {
 
 export function CatalogFilters({ params }: { params: CatalogParams }) {
   return (
-    // key wymusza odtworzenie kontrolek, gdy zmieni się adres (np. po "Wyczyść")
+    
     <form
       key={`${params.type}|${params.stock}|${params.sort}`}
       action="/product-list"
