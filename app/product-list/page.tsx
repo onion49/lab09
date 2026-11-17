@@ -2,48 +2,49 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, TYPE_LABELS } from "@/lib/format";
+import {
+  parseCatalogParams,
+  toCriteria,
+  type RawSearchParams,
+} from "@/lib/products/params";
 import { getProducts } from "@/lib/products/repository";
-import type { SortOrder } from "@/lib/products/types";
+import { CatalogFilters } from "./catalog-filters";
 
 export const metadata: Metadata = { title: "Produkty" };
 
-const SORT_LABELS: Record<SortOrder, string> = {
-  name: "Nazwa A–Z",
-  newest: "Najnowsze",
-};
-
-function parseSort(value: string | string[] | undefined): SortOrder {
-  return value === "newest" ? "newest" : "name";
-}
+const INVALID_LABELS = {
+  type: "kategoria",
+  stock: "dostępność",
+  sort: "sortowanie",
+} as const;
 
 export default async function ProductListPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sort?: string | string[] }>;
+  searchParams: Promise<RawSearchParams>;
 }) {
-    //throw new Error("Wymuszona awaria");
-  const sort = parseSort((await searchParams).sort);
-  const products = await getProducts({ sort });
+  const { params, invalid } = parseCatalogParams(await searchParams);
+  const products = await getProducts(toCriteria(params));
 
   return (
     <>
       <h1>Katalog produktów</h1>
 
-      <nav aria-label="Sortowanie" className="sort-nav">
-        <span>Sortuj:</span>
-        {(Object.keys(SORT_LABELS) as SortOrder[]).map((key) => (
-          <Link
-            key={key}
-            href={`/product-list?sort=${key}`}
-            aria-current={key === sort ? "true" : undefined}
-          >
-            {SORT_LABELS[key]}
-          </Link>
-        ))}
-      </nav>
+      <CatalogFilters params={params} />
+
+      {invalid.length > 0 && (
+        <p role="status" className="notice">
+          Pominięto błędne ustawienie:{" "}
+          {invalid.map((k) => INVALID_LABELS[k]).join(", ")}. Użyto wartości
+          domyślnej.
+        </p>
+      )}
 
       {products.length === 0 ? (
-        <p>Brak produktów do wyświetlenia.</p>
+        <p>
+          Brak produktów spełniających kryteria.{" "}
+          <Link href="/product-list">Wyczyść filtry</Link>
+        </p>
       ) : (
         <>
           <p>Liczba produktów: {products.length}</p>
@@ -56,7 +57,9 @@ export default async function ProductListPage({
                   width={120}
                   height={90}
                 />
-                <h2>{p.name}</h2>
+                <h2>
+                  <Link href={`/product-list/${p.id}`}>{p.name}</Link>
+                </h2>
                 <p>Kategoria: {TYPE_LABELS[p.type]}</p>
                 <p>Cena: {formatPrice(p.price)}</p>
                 <p>

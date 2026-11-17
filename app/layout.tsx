@@ -1,3 +1,4 @@
+import { NavLinks } from "@/components/nav-links";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -25,13 +26,7 @@ export default function RootLayout({
             Sklep komputerowy
           </Link>
           <nav className="site-nav" aria-label="Główna nawigacja">
-            <ul>
-              <li><Link href="/">Start</Link></li>
-              <li><Link href="/product-list">Produkty</Link></li>
-              <li><Link href="/basket">Koszyk</Link></li>
-              <li><Link href="/order-history">Historia zamówień</Link></li>
-              <li><Link href="/about">O sklepie</Link></li>
-            </ul>
+            <NavLinks />
           </nav>
         </header>
         <main id="main" className="site-main">
