@@ -169,3 +169,21 @@ button:focus-visible {
   padding: 0.5rem 0.75rem;
   border-radius: 0.25rem;
 }
+.product-detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.product-detail dt {
+  font-weight: 700;
+}
+
+.product-detail dd {
+  margin: 0;
+}
+
+.product-detail img {
+  max-width: 100%;
+  height: auto;
+}
