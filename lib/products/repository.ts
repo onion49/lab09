@@ -1,23 +1,16 @@
 import "server-only";
-import rawProducts from "../../data/products.json";
-import { createProductRepository } from "./query";
+import { prisma } from "@/lib/db";
+import { createPrismaProductRepository } from "./prisma-repository";
 import type { Product, ProductCriteria, ProductRepository } from "./types";
-import { validateProducts } from "./validate";
 
-let repository: ProductRepository | undefined;
+const repository: ProductRepository = createPrismaProductRepository(prisma);
 
-function getRepository(): ProductRepository {
-  repository ??= createProductRepository(validateProducts(rawProducts));
-  return repository;
-}
-
-// async, więc każda awaria (także walidacji danych) odrzuca Promise
 export async function getProducts(
   criteria: ProductCriteria = {},
 ): Promise<Product[]> {
-  return getRepository().getProducts(criteria);
+  return repository.getProducts(criteria);
 }
 
 export async function getProductById(id: number): Promise<Product | null> {
-  return getRepository().getProductById(id);
+  return repository.getProductById(id);
 }

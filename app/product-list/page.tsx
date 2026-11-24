@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { formatPrice, TYPE_LABELS } from "@/lib/format";
 import {
   parseCatalogParams,
@@ -23,6 +24,7 @@ export default async function ProductListPage({
 }: {
   searchParams: Promise<RawSearchParams>;
 }) {
+  await connection();
   const { params, invalid } = parseCatalogParams(await searchParams);
   const products = await getProducts(toCriteria(params));
 
