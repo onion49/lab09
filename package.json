@@ -9,11 +9,13 @@
     "start": "next start",
     "lint": "eslint",
     "generate": "node scripts/generate-products.mjs",
-    "test": "vitest run"
+    "test": "vitest run --no-file-parallelism"
   },
   "dependencies": {
+    "@better-auth/prisma-adapter": "1.7.14",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "better-auth": "1.7.7",
     "dotenv": "18.0.10",
     "next": "16.3.8",
     "pg": "8.23.1",
@@ -26,6 +28,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "auth": "1.7.7",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
     "prisma": "7.10.1",

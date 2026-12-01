@@ -187,3 +187,165 @@ button:focus-visible {
   max-width: 100%;
   height: auto;
 }
+/* =========================================================
+   Lab 09 – Uwierzytelnianie i koszyk użytkownika
+   ========================================================= */
+
+.auth-status,
+.auth-action {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.auth-user {
+  font-size: 0.95rem;
+}
+
+.btn-auth {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #1f2328;
+  border-radius: 6px;
+  background-color: #24292f;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-auth:hover:not(:disabled) {
+  background-color: #32383f;
+}
+
+.btn-auth:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.basket-empty {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+
+.basket-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .basket-content {
+    grid-template-columns: 1fr 22rem;
+  }
+}
+
+.basket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.basket-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+
+.basket-item-image {
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.basket-item-info h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.basket-item-meta {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.basket-item-total {
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.basket-qty-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.basket-qty-input {
+  width: 5rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.btn-danger {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #b42318;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #b42318;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #fef3f2;
+}
+
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.basket-summary {
+  padding: 1.25rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.basket-summary p {
+  margin: 0;
+}
+
+.basket-grand-total {
+  font-size: 1.2rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #d0d7de;
+}
+
+.add-to-cart-box {
+  margin-top: 0.6rem;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 0.9rem;
+  margin: 0.35rem 0 0;
+}
+
+.action-success {
+  color: #067647;
+  font-size: 0.9rem;
+  margin: 0.35rem 0 0;
+}

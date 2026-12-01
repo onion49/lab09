@@ -1,4 +1,6 @@
+import { AuthControls } from "@/components/auth-controls";
 import { NavLinks } from "@/components/nav-links";
+import { getCurrentUser } from "@/lib/session";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -12,9 +14,11 @@ export const metadata: Metadata = {
     "Sklep z podzespołami komputerowymi – projekt na laboratorium Programowanie BackEnd (PK).",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const user = await getCurrentUser();
+
   return (
     <html lang="pl">
       <body>
@@ -28,6 +32,7 @@ export default function RootLayout({
           <nav className="site-nav" aria-label="Główna nawigacja">
             <NavLinks />
           </nav>
+          <AuthControls user={user} />
         </header>
         <main id="main" className="site-main">
           {children}

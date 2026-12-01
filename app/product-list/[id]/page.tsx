@@ -8,6 +8,7 @@ import { cache } from "react";
 import { formatDate, formatPrice, TYPE_LABELS } from "@/lib/format";
 import { loadProductByRawId } from "@/lib/products/load";
 import { getProductById } from "@/lib/products/repository";
+import { AddToCartButton } from "@/components/add-to-cart-button";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -63,6 +64,7 @@ export default async function ProductPage({ params }: Props) {
           <time dateTime={product.date}>{formatDate(product.date)}</time>
         </dd>
       </dl>
+      <AddToCartButton productId={product.id} availableAmount={product.amount} />
     </article>
   );
 }
