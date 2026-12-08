@@ -30,43 +30,49 @@ async function main() {
   const prisma = new PrismaClient({ adapter });
 
   try {
-    await prisma.$transaction(async (tx) => {
-      const categoryIdByCode = new Map<string, number>();
+    await prisma.$transaction(
+      async (tx) => {
+        const categoryIdByCode = new Map<string, number>();
 
-      for (const cat of CATEGORIES) {
-        const saved = await tx.category.upsert({
-          where: { code: cat.code },
-          update: { name: cat.name },
-          create: { code: cat.code, name: cat.name },
-        });
-        categoryIdByCode.set(saved.code, saved.id);
-      }
-
-      for (const p of products) {
-        const categoryId = categoryIdByCode.get(p.type);
-        if (categoryId === undefined) {
-          throw new Error(`Nieznana kategoria produktu ${p.id}: ${p.type}`);
+        for (const cat of CATEGORIES) {
+          const saved = await tx.category.upsert({
+            where: { code: cat.code },
+            update: { name: cat.name },
+            create: { code: cat.code, name: cat.name },
+          });
+          categoryIdByCode.set(saved.code, saved.id);
         }
 
-        const data = {
-          code: p.code,
-          name: p.name,
-          nameSortKey: nameSortKey(p.name),
-          description: p.description,
-          image: p.image,
-          price: p.price,
-          amount: p.amount,
-          date: new Date(p.date),
-          categoryId,
-        };
+        for (const p of products) {
+          const categoryId = categoryIdByCode.get(p.type);
+          if (categoryId === undefined) {
+            throw new Error(`Nieznana kategoria produktu ${p.id}: ${p.type}`);
+          }
 
-        await tx.product.upsert({
-          where: { id: p.id },
-          update: data,
-          create: { id: p.id, ...data },
-        });
-      }
-    });
+          const data = {
+            code: p.code,
+            name: p.name,
+            nameSortKey: nameSortKey(p.name),
+            description: p.description,
+            image: p.image,
+            price: p.price,
+            amount: p.amount,
+            date: new Date(p.date),
+            categoryId,
+          };
+
+          await tx.product.upsert({
+            where: { id: p.id },
+            update: data,
+            create: { id: p.id, ...data },
+          });
+        }
+      },
+      {
+        maxWait: 15_000,
+        timeout: 60_000,
+      },
+    );
 
     const [categoriesCount, productsCount] = await Promise.all([
       prisma.category.count(),

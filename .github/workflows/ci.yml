@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, lab10]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm test
+
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          BETTER_AUTH_URL: http://localhost:3000
+          BETTER_AUTH_SECRET: ci-dummy-secret-at-least-32-characters-long
+          GITHUB_CLIENT_ID: ci-dummy-client-id
+          GITHUB_CLIENT_SECRET: ci-dummy-client-secret

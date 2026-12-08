@@ -12,9 +12,15 @@ function requireEnv(name: string): string {
   return value;
 }
 
+const baseURL = requireEnv("BETTER_AUTH_URL");
+
 export const auth = betterAuth({
-  baseURL: requireEnv("BETTER_AUTH_URL"),
+  baseURL,
   secret: requireEnv("BETTER_AUTH_SECRET"),
+  trustedOrigins: [
+    baseURL,
+    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+  ],
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
