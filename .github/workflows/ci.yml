@@ -27,6 +27,7 @@ jobs:
 
     env:
       DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      DATABASE_URL_TEST: postgresql://ci:ci@localhost:5432/ci_test
       BETTER_AUTH_URL: http://localhost:3000
       BETTER_AUTH_SECRET: ci-dummy-secret-at-least-32-characters-long
       GITHUB_CLIENT_ID: ci-dummy-client-id
@@ -44,7 +45,12 @@ jobs:
 
       - run: npm run lint
 
-      - run: npx prisma migrate deploy
+      - name: Prepare test database
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_TEST }}
+        run: |
+          node -e "const { Client } = await import('pg'); const c = new Client({ connectionString: 'postgresql://ci:ci@localhost:5432/ci' }); await c.connect(); await c.query('CREATE DATABASE ci_test'); await c.end();"
+          npx prisma migrate deploy
 
       - run: npm test
 
