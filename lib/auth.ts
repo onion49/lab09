@@ -24,6 +24,7 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+  //hgeloo
   socialProviders: {
     github: {
       clientId: requireEnv("GITHUB_CLIENT_ID"),
